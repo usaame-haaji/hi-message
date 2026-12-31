@@ -4,6 +4,10 @@ A Discord bot that lets server members send messages without showing their name.
 
 A host opens a session, members press a button and write, and the host chooses what the channel sees. The bot speaks Somali.
 
+**[Try it on its page](https://usaamehaaji.pages.dev/hi-message/)**
+
+![The page of HiMessage, with a member, the host and the channel](docs/screenshot.png)
+
 ## How a session works
 
 1. The host types `?himassage` in a channel. The bot posts a panel with a button.
