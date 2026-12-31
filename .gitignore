@@ -1,0 +1,7 @@
+node_modules/
+.env
+.DS_Store
+*.log
+
+# Written while the bot runs. It holds user IDs and private messages.
+data/

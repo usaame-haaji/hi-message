@@ -17,8 +17,7 @@ async function handleNext(message, client) {
   const msg = db.getNextPending(session.guildId);
   if (!msg) return message.reply('📭 Queue-ka fariimo ma jiraan.');
 
-  db.markDisplayed(msg.id);
-  const remaining = db.countPending(session.guildId);
+  const remaining = db.countPending(session.guildId) - 1;
 
   try {
     const guild   = await client.guilds.fetch(session.guildId);
@@ -34,8 +33,10 @@ async function handleNext(message, client) {
       ]
     });
   } catch {
+    // The message stays in the queue, so the host can try again.
     return message.reply('❌ Channel-ka fariinta lagu dayn kari waayo.');
   }
+  db.markDisplayed(msg.id);
 
   if (isDM) {
     await message.reply(`✅ Fariinta channel-ka lagu soo bandhigay. **${remaining}** ayaa hadhay.`);
